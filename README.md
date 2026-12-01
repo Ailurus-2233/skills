@@ -123,9 +123,9 @@
 | [workflow 整组](skills/archive/workflow/) | 已归档原工作流的剩余 8 个技能及配套模板，当前用法见上方功能分类。 |
 | `deep-read` | 已停用，保留技能正文及配套参考文件，仅供历史查阅。 |
 | `to-questionnaire` | 已停用，移入归档，不再参与工作流。 |
-| `triage`（[工作流版](skills/archive/triage/workflow/SKILL.md)、[独立版](skills/archive/triage/standalone/SKILL.md)） | 已归档，工单直接使用项目既有状态。 |
-| `setup-devenv`（[工作流版](skills/archive/setup-devenv/workflow/SKILL.md)、[独立版](skills/archive/setup-devenv/standalone/SKILL.md)） | 已归档。各项目自行决定开发与验证约定。 |
-| [grill-me](skills/archive/grill-me/SKILL.md)、[grill-with-docs](skills/archive/grill-with-docs/SKILL.md) | 讨论入口已统一为 `grilling`；需要需求文档时使用 `to-spec`。 |
+| `triage`（[工作流版](skills/archive/triage/workflow/SKILL.archived.md)、[独立版](skills/archive/triage/standalone/SKILL.archived.md)） | 已归档，工单直接使用项目既有状态。 |
+| `setup-devenv`（[工作流版](skills/archive/setup-devenv/workflow/SKILL.archived.md)、[独立版](skills/archive/setup-devenv/standalone/SKILL.archived.md)） | 已归档。各项目自行决定开发与验证约定。 |
+| [grill-me](skills/archive/grill-me/SKILL.archived.md)、[grill-with-docs](skills/archive/grill-with-docs/SKILL.archived.md) | 讨论入口已统一为 `grilling`；需要需求文档时使用 `to-spec`。 |
 
 ## Skill 规范
 
@@ -152,7 +152,7 @@ description: 一句话说明做什么、何时触发
 
 1. 在 `skills/in-progress/` 中起草、验证；
 2. 稳定后按主要功能移入对应目录，在 README 的该分类下登记用途和调用示例；
-3. 不再使用时移入 `skills/archive/`，不直接删除。
+3. 归档时将技能目录移入 `skills/archive/`，并把入口从 `SKILL.md` 改名为 `SKILL.archived.md`，让 CC Switch 在扫描仓库时跳过该技能。
 
 ## 对齐基准
 
