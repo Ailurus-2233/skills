@@ -9,9 +9,9 @@
 ├── skills/                  # 正式可用的 Skill
 │   ├── planning/           # 需求与规划
 │   ├── investigation/      # 调研、功能追踪与故障定位
-│   ├── design/             # 架构设计与原型
+│   ├── design/             # 架构设计、评估与原型
 │   ├── implementation/     # 代码实现与缺陷修复
-│   ├── review/             # 代码审查、架构评估与验收
+│   ├── review/             # 代码审查与验收
 │   ├── git/                # 版本控制与 PR
 │   ├── collaboration/      # 任务导航、沟通与交接
 │   ├── agent-tooling/      # Agent 配置、技能编写与复盘
@@ -42,7 +42,7 @@
 
 工作资料按 `.adev/<类型>/<yyyy-mm>/<描述>/` 组织。类型由项目 ADR 定义：`feature` 为新功能、`performance` 为性能优化、`repair` 为问题修复；年月取工作首次建立的年月，跨月继续沿用原目录。目录内保存 `spec.md`、`issues/<编号-名称>.md`、`acceptance/<编号-名称>.md`，所有工单共用 `test/` 中的一个测试项目。每张工单推进时，本次用例与此前所有已验收用例必须通过累计回归；此前明确构造在单元测试项目中的测试仍沿用原项目并纳入回归。
 
-按本次要交付的结果选择技能。两组同名技能保留原调用名，表中用目录和用途区分；需要指定版本时可直接使用对应的 `SKILL.md`。
+按本次要交付的结果选择技能。
 
 给技能传入文件时，相对链接从引用它的文件所在目录解析。`to-spec`、`to-tickets` 和 `check-result` 默认在对话中交付；要保存时再指定输出路径。
 
@@ -61,15 +61,15 @@
 | --- | --- | --- |
 | [research](skills/investigation/research/SKILL.md) | 对照一手资料调研，按需保存带引用的 Markdown | `/research 根据官方文档查明这个接口的限制` |
 | [trace-feature](skills/investigation/trace-feature/SKILL.md) | 追踪一个现有功能的调用链 | `/trace-feature 断线后谁刷新启动按钮？` |
-| [diagnosing-bugs（定位原因）](skills/investigation/diagnosing-bugs/SKILL.md) | 用现象、日志和代码定位故障 | `/diagnosing-bugs 根据 现场日志.txt 查重连后状态未刷新的原因` |
+| [diagnosing-bugs](skills/investigation/diagnosing-bugs/SKILL.md) | 从日志或复现定位故障，按要求修复并回归验证 | `/diagnosing-bugs 根据 现场日志.txt 查重连后状态未刷新的原因` 或 `/diagnosing-bugs 复现重连故障，修复并验证` |
 
-### 架构设计与原型（`skills/design/`）
+### 架构设计、评估与原型（`skills/design/`）
 
 | 技能 | 用途 | 调用示例 |
 | --- | --- | --- |
 | [domain-modeling](skills/design/domain-modeling/SKILL.md) | 领域词汇纪律：`.adev/GLOSSARY.md` 词汇表与 ADR | `/domain-modeling 统一这个项目里“设备”和“通道”的含义` |
 | [codebase-design](skills/design/codebase-design/SKILL.md) | 深模块词汇（module/interface/depth/seam/adapter/leverage/locality） | `/codebase-design 讨论通信模块的接口边界` |
-| [improve-codebase-architecture（局部方案）](skills/design/improve-codebase-architecture/SKILL.md) | 针对指定痛点提出局部改进方案 | `/improve-codebase-architecture 两个页面的在线状态不一致，怎么改最小？` |
+| [improve-codebase-architecture](skills/design/improve-codebase-architecture/SKILL.md) | 讨论局部改进方案，或走查代码库并比较候选模块 | `/improve-codebase-architecture 两个页面的在线状态不一致，怎么改最小？` 或 `/improve-codebase-architecture 走查代码库，列出值得收拢的模块和依据` |
 | [prototype](skills/design/prototype/SKILL.md) | 一次性代码回答设计问题（逻辑/状态模型或 UI） | `/prototype 用最小原型验证重连状态机` |
 
 ### 代码实现与缺陷修复（`skills/implementation/`）
@@ -78,14 +78,12 @@
 | --- | --- | --- |
 | [implement](skills/implementation/implement/SKILL.md) | 实现一项明确需求并验证 | `/implement 实现 任务.md 的 T2` |
 | [implement-spec](skills/implementation/implement-spec/SKILL.md) | 按依赖实施并集成指定批次 | `/implement-spec 实施 任务.md 中的 T1 和 T2，报告各项验证结果` |
-| [diagnosing-bugs（复现与修复）](skills/implementation/diagnosing-bugs/SKILL.md) | 疑难 bug 诊断闭环：先建紧致反馈闭环再假设，修复后手动回归验证 | `/diagnosing-bugs 复现重连故障，定位原因并修复，再做回归验证` |
 
-### 代码审查、架构评估与验收（`skills/review/`）
+### 代码审查与验收（`skills/review/`）
 
 | 技能 | 用途 | 调用示例 |
 | --- | --- | --- |
 | [code-review](skills/review/code-review/SKILL.md) | 按行为、需求和项目约定审查 diff、提交或 PR | `/code-review 审查这个 diff，使用 导出需求.md 核对完成度` |
-| [improve-codebase-architecture（代码库评估）](skills/review/improve-codebase-architecture/SKILL.md) | 扫描深化机会，按复杂度交付 Markdown 或离线 HTML 报告 | `/improve-codebase-architecture 走查代码库，列出值得收拢的模块和依据` |
 | [check-result](skills/review/check-result/SKILL.md) | 核对版本和工况，逐项给出通过、未通过或证据不足的依据及整体验收结论 | `/check-result 对照 导出需求.md 和 现场记录.md 判断 1.8.3 能否验收` |
 
 ### 版本控制与 PR（`skills/git/`）
