@@ -44,6 +44,8 @@
 
 按本次要交付的结果选择技能。
 
+需要工程原则时，可在 CC Switch 中将 `engineering-principles` 与常用技能一起启用。现有技能按名称引用它；单独分发时复制整个 `engineering-principles/` 目录，保留其中的 `references/`。只启用一个业务技能也可以照其原步骤工作。
+
 给技能传入文件时，相对链接从引用它的文件所在目录解析。`to-spec`、`to-tickets` 和 `check-result` 默认在对话中交付；要保存时再指定输出路径。
 
 ### 需求与规划（`skills/planning/`）
@@ -60,7 +62,7 @@
 | 技能 | 用途 | 调用示例 |
 | --- | --- | --- |
 | [research](skills/investigation/research/SKILL.md) | 对照一手资料调研，按需保存带引用的 Markdown | `/research 根据官方文档查明这个接口的限制` |
-| [trace-feature](skills/investigation/trace-feature/SKILL.md) | 追踪一个现有功能的调用链 | `/trace-feature 断线后谁刷新启动按钮？` |
+| [trace-feature](skills/investigation/trace-feature/SKILL.md) | 追踪调用链与状态归属，从历史记录查设计理由，按实际场景讲解子系统 | `/trace-feature 我来接手重连模块，讲讲谁刷新按钮，以及当初为什么延迟刷新` |
 | [diagnosing-bugs](skills/investigation/diagnosing-bugs/SKILL.md) | 从日志或复现定位故障，按要求修复并回归验证 | `/diagnosing-bugs 根据 现场日志.txt 查重连后状态未刷新的原因` 或 `/diagnosing-bugs 复现重连故障，修复并验证` |
 
 ### 架构设计、评估与原型（`skills/design/`）
@@ -68,7 +70,8 @@
 | 技能 | 用途 | 调用示例 |
 | --- | --- | --- |
 | [domain-modeling](skills/design/domain-modeling/SKILL.md) | 领域词汇纪律：`.adev/GLOSSARY.md` 词汇表与 ADR | `/domain-modeling 统一这个项目里“设备”和“通道”的含义` |
-| [codebase-design](skills/design/codebase-design/SKILL.md) | 深模块词汇（module/interface/depth/seam/adapter/leverage/locality） | `/codebase-design 讨论通信模块的接口边界` |
+| [codebase-design](skills/design/codebase-design/SKILL.md) | 设计类型、接口与状态归属，按真实调用场景比较备选方案 | `/codebase-design 两个窗口共享重连状态，比较轮询和订阅接口` |
+| [engineering-principles](skills/design/engineering-principles/SKILL.md) | 按决策查阅 24 条工程原则，也可在其他技能内点名 | `/engineering-principles 用 attack-the-premise 分析两次延长超时仍失败的重连问题` |
 | [improve-codebase-architecture](skills/design/improve-codebase-architecture/SKILL.md) | 讨论局部改进方案，或走查代码库并比较候选模块 | `/improve-codebase-architecture 两个页面的在线状态不一致，怎么改最小？` 或 `/improve-codebase-architecture 走查代码库，列出值得收拢的模块和依据` |
 | [prototype](skills/design/prototype/SKILL.md) | 一次性代码回答设计问题（逻辑/状态模型或 UI） | `/prototype 用最小原型验证重连状态机` |
 
@@ -83,7 +86,7 @@
 
 | 技能 | 用途 | 调用示例 |
 | --- | --- | --- |
-| [code-review](skills/review/code-review/SKILL.md) | 按行为、需求和项目约定审查 diff、提交或 PR | `/code-review 审查这个 diff，使用 导出需求.md 核对完成度` |
+| [code-review](skills/review/code-review/SKILL.md) | 审查 diff、提交或 PR，也可调查拟议变更的影响，用反例验证设计或补丁 | `/code-review 改名这个配置键会影响哪些已安装的机型？用旧配置验证` |
 | [check-result](skills/review/check-result/SKILL.md) | 核对版本和工况，逐项给出通过、未通过或证据不足的依据及整体验收结论 | `/check-result 对照 导出需求.md 和 现场记录.md 判断 1.8.3 能否验收` |
 
 ### 版本控制与 PR（`skills/git/`）
@@ -101,6 +104,7 @@
 | [ask](skills/collaboration/ask/SKILL.md) | 按期望产物推荐一个入口 | `/ask 我想弄清重连后谁刷新界面，该用哪个？` |
 | [wait-what](skills/collaboration/wait-what/SKILL.md) | 没听懂时的重讲纠正器 | `/wait-what 用项目术语重新解释刚才的结论` |
 | [handoff](skills/collaboration/handoff/SKILL.md) | 把当前会话压缩成交接文档供新会话继续 | `/handoff 把当前调查进展整理给下一个会话` |
+| [parallel-work](skills/collaboration/parallel-work/SKILL.md) | 分片执行并汇总覆盖情况，或对同一问题独立出方案、比较并验证 | `/parallel-work 分别核查三个机型的配置兼容性，汇总结果和未覆盖项` |
 | [wizard](skills/collaboration/wizard/SKILL.md) | 只有人能走的步骤（厂商软件/授权/驱动/下载程序）生成 PowerShell 向导 | `/wizard 为需要人工完成的驱动配置生成 PowerShell 向导` |
 
 ### Agent 配置、技能编写与复盘（`skills/agent-tooling/`）
@@ -153,6 +157,10 @@ description: 一句话说明做什么、何时触发
 3. 归档时将技能目录移入 `skills/archive/`，并把入口从 `SKILL.md` 改名为 `SKILL.archived.md`，让 CC Switch 在扫描仓库时跳过该技能。
 
 ## 对齐基准
+
+工程原则取自本地 `backnotprop/pstack` 镜像的 `a9eca6c`，保留 24 个原则名，合并为一个可选装的中文索引。示例和证据边界按 C# 桌面端、Windows 上位机与现场验收改写；本仓库的独立技能承担任务调度。[上游镜像](https://github.com/backnotprop/pstack) · [许可](skills/design/engineering-principles/LICENSE)
+
+同一版本的 `how`、`why`、`teach` 融入 `trace-feature`；`architect` 融入 `codebase-design`；`blast-radius`、`interrogate` 作为 `code-review` 的专项用法。`parallel-work` 吸收 `swarm` 的分片汇总与 `arena` 的同题择优，按宿主可用的执行方式工作。桌面端、模拟器与设备现场各自提供对应层面的证据。
 
 本轮对照本地参考仓库 `mattpocock/skills` 的 `49dd158`（2026-10-09）；远端查询未成功，不将此版本宣称为远端最新。保留 C#／Windows、默认本地工单及手动验收适配；`deep-read` 继续归档。
 
