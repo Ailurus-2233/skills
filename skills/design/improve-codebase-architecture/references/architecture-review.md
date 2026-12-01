@@ -1,10 +1,4 @@
----
-name: improve-codebase-architecture
-description: 扫描代码库寻找加深机会，以可视化 HTML 报告呈现，然后对你挑中的那个展开追问。
-disable-model-invocation: true
----
-
-# 改进代码库架构
+# 架构走查与报告
 
 暴露架构上的摩擦，提出**加深机会**：把浅模块变成深模块的重构。目标是可验证性与 agent 可导航性。
 
