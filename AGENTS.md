@@ -2,6 +2,10 @@
 
 ## Agent skills
 
+### 历史资料与续办
+
+历史需求、工单、验收记录和领域决策的根目录是 [工作资料](.adev/)，[工作索引](.adev/adr/0001-work-layout.md) 按主题链接到已有工作。独立技能优先读取用户指定的文件；按主题或编号续办时，先查索引，再在该根内搜索（含 Git 忽略的资料），沿记录中的相对链接定位依据。新任务按请求调用独立技能，需要保存文档时使用指定位置。
+
 ### 工单跟踪
 
 本地 Markdown 工单位于 `.adev/<类型>/<yyyy-mm>/<描述>/issues/`；读写及更新 ADR 工作状态前见 `.adev/agents/issue-tracker.md`。
@@ -14,6 +18,6 @@
 
 single-context：`.adev/GLOSSARY.md` + `.adev/adr/`；探索前读取 `.adev/agents/domain.md`。
 
-### 分诊标签
+### 工单状态
 
-分诊和发布工单时读取 `.adev/agents/triage-labels.md`。
+直接在工单上填写项目既有状态。状态流转见 `.adev/agents/issue-tracker.md`，标签名称见 `.adev/agents/triage-labels.md`。
