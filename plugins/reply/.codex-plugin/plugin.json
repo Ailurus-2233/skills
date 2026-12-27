@@ -1,0 +1,11 @@
+{
+  "name": "reply",
+  "version": "1.0.0",
+  "description": "按会话切换回复详细程度，每轮应用当前偏好。",
+  "skills": "./skills/",
+  "hooks": "./.codex-plugin/hooks.json",
+  "interface": {
+    "displayName": "Reply",
+    "shortDescription": "控制回复篇幅，独立于 Ponytail 的实现档位。"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "ailurus-skills",
+  "owner": { "name": "Ailurus-2233" },
+  "plugins": [
+    {
+      "name": "reply",
+      "description": "按会话切换回复详细程度，每轮应用当前偏好。",
+      "source": "./plugins/reply"
+    }
+  ]
+}

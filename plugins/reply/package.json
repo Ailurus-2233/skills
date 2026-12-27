@@ -1,0 +1,8 @@
+{
+  "name": "reply",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "按会话控制回复详细程度",
+  "omp": { "extensions": ["./omp.js"] }
+}
