@@ -21,7 +21,7 @@
 
 ## 功能开发与验收
 
-`install-devenv` 默认安装 `implement`，`clarify`、`design`、`debug` 和 `verify` 可按名称选装。各技能均可独立使用，无需安装 Engineering 或 Working。使用 CC Switch 时复制完整技能目录。
+`install-devenv` 默认安装 `clarify`、`design`、`implement`、`debug` 和 `verify`。各技能均可独立使用，无需安装 Engineering 或 Working。使用 CC Switch 时复制完整技能目录。
 
 要求新增功能、按方案开发或继续未完成的功能时，支持技能发现的宿主可按意图选用 `implement`，也可直接点名。Implement 不受 Working 档位影响。实施时结合 Ponytail 控制实现复杂度，按 Engineering 指引检查工程风险。默认不创建进度文件、工作树或提交。
 
@@ -69,14 +69,14 @@
 
 | 技能                                             | 示例                   | 行为                                                                                                                                                                   |
 | ------------------------------------------------ | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [install-devenv](skills/install-devenv/SKILL.md) | 安装开发环境 | 默认给 Codex 和 OMP 安装 [Ponytail](skills/install-devenv/references/ponytail.md) 及配套技能、[reply 和 engineering 两个独立插件](skills/install-devenv/references/reply.md)、[git](skills/git/SKILL.md)、[rules](skills/rules/SKILL.md) 和 [implement](skills/implement/SKILL.md)。保留已有设置。 |
+| [install-devenv](skills/install-devenv/SKILL.md) | 安装开发环境 | 默认给 Codex 和 OMP 安装 [Ponytail](skills/install-devenv/references/ponytail.md) 及配套技能、[reply、engineering 和 working](skills/install-devenv/references/reply.md)、[git](skills/git/SKILL.md)、[rules](skills/rules/SKILL.md) 和[五个开发技能](#功能开发与验收)。保留已有设置。 |
 | [update-devenv](skills/update-devenv/SKILL.md)   | 更新已安装的技能和插件 | 默认检查 Codex 和 OMP 的用户级安装，按原来源升级。未安装的组件不会被补装。                                                                                             |
 
 可以限定范围，例如“只给 OMP 安装 reply”“只更新 Codex 的 Ponytail”。插件内的技能随插件升级。其他工具见[各宿主入口](skills/install-devenv/references/agent-targets.md)。
 
 ## Working 共享工作档位
 
-[Working](plugins/working/skills/working/SKILL.md) 可按名称选装。首次默认 `auto`。它为已使用的开发技能提供共享偏好，不自动调用技能，也不改变授权、回复篇幅或工程检查要求。单次明确指定优先，例如共享 `deep` 时仍能用 `design lite` 或 `clarify off`，不改会话设置。
+`install-devenv` 默认安装 [Working](plugins/working/skills/working/SKILL.md)，首次默认 `auto`。它为已使用的开发技能提供共享偏好，不自动调用技能，也不改变授权、回复篇幅或工程检查要求。单次明确指定优先，例如共享 `deep` 时仍能用 `design lite` 或 `clarify off`，不改会话设置。
 
 | 档位 | Clarify | Design | Debug、Verify |
 | --- | --- | --- | --- |

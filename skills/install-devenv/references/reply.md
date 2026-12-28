@@ -1,6 +1,6 @@
 # 安装 reply、engineering 和 working
 
-三个独立插件共用 [Ailurus-2233/skills](https://github.com/Ailurus-2233/skills) 市场。每个宿主只添加一次市场。默认安装 reply 和 engineering，点名时只安装所选插件。单独安装插件内的 Markdown 技能不会启动钩子。
+三个独立插件共用 [Ailurus-2233/skills](https://github.com/Ailurus-2233/skills) 市场。每个宿主只添加一次市场。默认安装 reply、engineering 和 working，点名时只安装所选插件。单独安装插件内的 Markdown 技能不会启动钩子。
 
 若本技能所在仓库同时具有对应市场清单和所选插件的 `plugins/<插件名>` 目录，本地开发时可将下列命令的 `Ailurus-2233/skills` 替换为该可信仓库的绝对路径。CC Switch 只复制技能目录时用远程市场。已有该来源就跳过添加，已有同名其他来源则说明冲突。不得把临时副本作为永久市场。
 
