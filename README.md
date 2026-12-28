@@ -1,12 +1,24 @@
 # Skills
 
+## 开发规则
+
+安装完整的 [rules](skills/rules/SKILL.md) 目录即可独立管理规则。查询和检查只读，安装时不创建规则文件。
+
+| 示例 | 行为 |
+| --- | --- |
+| 初始化项目开发规则 | 根据实际项目补缺，保留已有约定 |
+| 创建默认 Git 规则 | 用[模板](skills/rules/templates/git-rules.md)创建缺失的项目规则 |
+| 分析当前项目的编码习惯 | 列出依据与分歧，要求生成时才写入 |
+| 记住，我的所有项目默认使用中文注释 | 更新个人编码规范 |
+| 整理 AGENTS.md，把 Git 约定迁入专项文件 | 保留必要约束并更新相对引用 |
+
+个人规则放在 `~/.agents/rule/`，项目规则放在工作树的 `.agents/rule/`。按需使用 `git-rules.md`、`engineering-rules.md` 和 `coding-standards.md`。项目私有文件加 `.local.md` 后缀，例如 `git-rules.local.md`。在 Git 仓库中写入私有内容前先核实未被跟踪并设置本地排除。目录约定本身不会让宿主自动加载文件。
+
 ## Git 操作
 
 [git](skills/git/SKILL.md) 支持更新代码、合并分支、生成提交信息、提交、推送、创建分支和工作树。可以单独调用或组合使用，例如“只生成暂存区的提交信息”“把 `feature/reconnect` 合并到 `main` 并推送”“更新当前分支后，为 `feature/reconnect` 创建工作树”。
 
-提交信息格式、合并方式、工作树和分支创建规则优先采用 `.agents/rule/git-rules.md`，再查目标工作树根目录的 `AGENTS.md`、`Agents.md`、`AGENTS.local.md`、`Agents.local.md`，未规定的部分沿用技能默认方案。
-
-发送“创建默认 Git 规则”即可用[默认模板](skills/git/assets/git-rule.md)生成 `.agents/rule/git-rules.md`，已有文件会保留。你可以直接编辑它，也可以说“修改项目 Git 规则，要求合并时保留合并提交，工作树统一放在 `../worktrees/`”。单次操作的参数不会写入项目规则。
+`git` 独立读取规则。可调整的约定逐项按本次要求、项目私有专项、项目公共专项、根目录通用指引、项目惯例、个人规则、技能默认值的顺序采用。单次操作不修改长期规则。
 
 ## 开发环境
 
@@ -14,7 +26,7 @@
 
 | 技能                                             | 示例                   | 行为                                                                                                                                                                   |
 | ------------------------------------------------ | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [install-devenv](skills/install-devenv/SKILL.md) | 安装开发环境           | 默认给 Codex 和 OMP 安装 [Ponytail](skills/install-devenv/references/ponytail.md) 及配套技能、[reply 插件](skills/install-devenv/references/reply.md)和 [Git 操作技能](skills/git/SKILL.md)。保留已有设置。 |
+| [install-devenv](skills/install-devenv/SKILL.md) | 安装开发环境 | 默认给 Codex 和 OMP 安装 [Ponytail](skills/install-devenv/references/ponytail.md) 及配套技能、[reply 插件](skills/install-devenv/references/reply.md)、[git](skills/git/SKILL.md) 和 [rules](skills/rules/SKILL.md)。保留已有设置。 |
 | [update-devenv](skills/update-devenv/SKILL.md)   | 更新已安装的技能和插件 | 默认检查 Codex 和 OMP 的用户级安装，按原来源升级。未安装的组件不会被补装。                                                                                             |
 
 可以限定范围，例如“只给 OMP 安装 reply”“只更新 Codex 的 Ponytail”。插件内的技能随插件升级。其他工具见[各宿主入口](skills/install-devenv/references/agent-targets.md)。
