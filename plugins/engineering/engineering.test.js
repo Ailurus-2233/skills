@@ -45,7 +45,7 @@ test('OMP restores branch overrides without losing other system instructions', a
   engineering({ on(name, fn) { events[name] = fn; }, registerCommand(name, { handler }) { execute = handler; },
     appendEntry(customType, data) { branch.push({ type: 'custom', customType, data }); } });
   events.session_start({}, ctx);
-  assert.equal(status, '⚙ lite');
+  assert.equal(status, '⚙ \u2800lite');
   execute('rule concurrency strict', ctx);
   const start = () => events.before_agent_start({ systemPrompt: ['base'] });
   assert.equal(start().systemPrompt[0], 'base');

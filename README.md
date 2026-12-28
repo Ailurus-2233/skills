@@ -50,7 +50,7 @@ Ponytail 控制实现范围，首次默认 `full`。reply 控制回复篇幅，�
 
 如需单独安装，按 [reply 安装说明](skills/install-devenv/references/reply.md) 添加本仓库的插件市场。Codex 使用[原生插件管理命令](https://developers.openai.com/codex/cli/reference)，OMP 使用 `omp plugin install --scope user reply@ailurus-skills`。
 
-OMP 状态栏用 `↩ normal` 显示 Reply 档位，用 `⚙ normal` 显示 Engineering 档位。任一插件切到 `off` 时隐藏对应图标和档位。
+OMP 状态栏用 `📄 normal` 显示 Reply 档位，用 `⚙  normal` 显示 Engineering 档位。任一插件切到 `off` 时隐藏对应图标和档位。
 
 [reply](plugins/reply/) 通过 Codex 的 SessionStart 和 UserPromptSubmit 钩子、OMP 的会话事件和 before_agent_start 扩展在每轮应用当前档位。它只传递表达要求，不裁剪生成结果。Codex 按会话 ID 保存档位，OMP 随会话分支恢复。两个工具共享用户级的 `ailurus-reply/default`，更改默认值不切换现有会话。
 

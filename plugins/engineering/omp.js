@@ -12,7 +12,8 @@ export default function engineering(pi) {
   }
 
   function showStatus(ctx) {
-    if (ctx.hasUI) ctx.ui.setStatus('engineering', current.mode === 'off' ? undefined : `⚙ ${current.mode}`);
+    // OMP collapses consecutive spaces, so reserve one extra blank cell.
+    if (ctx.hasUI) ctx.ui.setStatus('engineering', current.mode === 'off' ? undefined : `⚙ \u2800${current.mode}`);
   }
 
   function restore(_event, ctx) {
