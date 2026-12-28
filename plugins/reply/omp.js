@@ -10,11 +10,16 @@ export default function reply(pi) {
     current = mode;
   }
 
+  function showStatus(ctx) {
+    if (ctx.hasUI) ctx.ui.setStatus('reply', current === 'off' ? undefined : `reply: ${current}`);
+  }
+
   function restore(_event, ctx) {
     const saved = ctx.sessionManager.getBranch().findLast(entry =>
       entry.type === 'custom' && entry.customType === entryType && isMode(entry.data?.mode));
     if (saved) current = saved.data.mode;
     else remember(readMode());
+    showStatus(ctx);
   }
 
   for (const name of ['session_start', 'session_switch', 'session_tree', 'session_branch']) {
@@ -23,7 +28,10 @@ export default function reply(pi) {
 
   function execute(args, ctx) {
     const result = command(args, current);
-    if (result.mode !== current) remember(result.mode);
+    if (result.mode !== current) {
+      remember(result.mode);
+      showStatus(ctx);
+    }
     ctx.ui.notify(result.message, 'info');
   }
 
