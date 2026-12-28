@@ -1,5 +1,13 @@
 # Skills
 
+## Git 操作
+
+[git](skills/git/SKILL.md) 支持更新代码、合并分支、生成提交信息、提交、推送、创建分支和工作树。可以单独调用或组合使用，例如“只生成暂存区的提交信息”“把 `feature/reconnect` 合并到 `main` 并推送”“更新当前分支后，为 `feature/reconnect` 创建工作树”。
+
+提交信息格式、合并方式、工作树和分支创建规则优先采用 `.agents/rule/git-rules.md`，再查目标工作树根目录的 `AGENTS.md`、`Agents.md`、`AGENTS.local.md`、`Agents.local.md`，未规定的部分沿用技能默认方案。
+
+发送“创建默认 Git 规则”即可用[默认模板](skills/git/assets/git-rule.md)生成 `.agents/rule/git-rules.md`，已有文件会保留。你可以直接编辑它，也可以说“修改项目 Git 规则，要求合并时保留合并提交，工作树统一放在 `../worktrees/`”。单次操作的参数不会写入项目规则。
+
 ## 开发环境
 
 在 CC Switch 中分别安装下列技能的完整目录，再由能访问目标用户配置的 Agent 执行。安装技能本身不会更改开发环境。
