@@ -11,7 +11,7 @@ export default function reply(pi) {
   }
 
   function showStatus(ctx) {
-    if (ctx.hasUI) ctx.ui.setStatus('reply', current === 'off' ? undefined : `reply: ${current}`);
+    if (ctx.hasUI) ctx.ui.setStatus('reply', current === 'off' ? undefined : `↩ ${current}`);
   }
 
   function restore(_event, ctx) {

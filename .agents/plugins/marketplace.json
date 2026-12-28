@@ -7,6 +7,12 @@
       "source": { "source": "local", "path": "./plugins/reply" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Productivity"
+    },
+    {
+      "name": "engineering",
+      "source": { "source": "local", "path": "./plugins/engineering" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
     }
   ]
 }

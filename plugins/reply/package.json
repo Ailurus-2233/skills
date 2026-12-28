@@ -1,6 +1,6 @@
 {
   "name": "reply",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "type": "module",
   "description": "按会话控制回复详细程度",

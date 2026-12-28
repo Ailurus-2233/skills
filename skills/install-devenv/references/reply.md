@@ -1,15 +1,21 @@
-# 安装 reply
+# 安装 reply 和 engineering
 
-使用 [Ailurus-2233/skills](https://github.com/Ailurus-2233/skills) 的 `reply@ailurus-skills`。这是独立插件。单独安装插件内的 Markdown 技能不会启动钩子。
+两个独立插件共用 [Ailurus-2233/skills](https://github.com/Ailurus-2233/skills) 市场。每个宿主只添加一次市场。默认分别安装两者，点名时只安装所选插件。单独安装插件内的 Markdown 技能不会启动钩子。
 
-若本技能所在仓库同时具有对应市场清单和 `plugins/reply`，本地开发时可将下列命令的 `Ailurus-2233/skills` 替换为该可信仓库的绝对路径。CC Switch 只复制技能目录时用远程市场。已有该来源就跳过添加，已有同名其他来源则说明冲突。不得把临时副本作为永久市场。
+若本技能所在仓库同时具有对应市场清单和所选插件的 `plugins/<插件名>` 目录，本地开发时可将下列命令的 `Ailurus-2233/skills` 替换为该可信仓库的绝对路径。CC Switch 只复制技能目录时用远程市场。已有该来源就跳过添加，已有同名其他来源则说明冲突。不得把临时副本作为永久市场。
 
 | 宿主  | 添加市场                                           | 安装                                                   | 验证                                                                                            |
 | ----- | -------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
 | Codex | `codex plugin marketplace add Ailurus-2233/skills` | `codex plugin add reply@ailurus-skills`                | 检查 Node.js 可用性，请用户在 `/hooks` 中审核信任新钩子。打开新线程发送 `$reply:reply status`。 |
 | OMP   | `omp plugin marketplace add Ailurus-2233/skills`   | `omp plugin install --scope user reply@ailurus-skills` | `omp plugin list` 核对来源。新会话的 `/reply status` 应由扩展响应。                             |
+| Codex | 复用同一市场 | `codex plugin add engineering@ailurus-skills` | 检查 Node.js 和 `/hooks` 信任状态，在新线程发送 `$engineering status`。 |
+| OMP | 复用同一市场 | `omp plugin install --scope user engineering@ailurus-skills` | 用 `omp plugin list` 核对来源，在新会话发送 `/engineering status`。 |
 
 其他宿主只在明确支持本插件接口时安装，无法使用钩子时报告不支持，继续独立安装 Ponytail。不要用静态规则替代插件。若市场尚未发布该插件，说明缺少的来源或提供的本地路径，保留已有环境。
+
+## 工程默认值
+
+engineering 1.0.0 首次默认 `normal`，专项默认 `auto`。保留已有默认值、会话档位和专项设置。只有用户指定时才通过 `$engineering default <mode>` 或 `/engineering default <mode>` 设置 `lite`、`normal`、`strict` 或 `off`。安装不创建规则文件。仅安装 engineering 时跳过下方回复配置和迁移。
 
 ## 回复默认值
 

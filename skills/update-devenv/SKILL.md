@@ -15,9 +15,11 @@ description: 用户要求更新 Agent 开发环境、已安装的技能或插件
 
 ## 执行升级
 
+`reply` 和 `engineering` 共用 `ailurus-skills` 市场，按安装快照分别升级。保留各自的默认值、会话选择和 engineering 专项设置，不创建规则文件。
+
 按当前版本 `--help` 和宿主实际提供的接口操作。下列名称均替换为快照中核实的值，不将用户提供的任意文本拼接成 shell 命令。
 
-- **OMP 市场插件**。用 `omp plugin list`、`omp plugin marketplace list` 核对安装与来源。远程市场用 `omp plugin marketplace update <市场名>` 刷新，本地目录优先检查原始目录。`omp plugin upgrade --dry-run` 查询可升级项。确认新版后执行 `omp plugin upgrade --scope user <插件名>@<市场名>`。例如 `ponytail@ponytail`、`reply@ailurus-skills`。不要对未安装项运行 install，也不要对同版本强制重装。
+- **OMP 市场插件**。用 `omp plugin list`、`omp plugin marketplace list` 核对安装与来源。远程市场用 `omp plugin marketplace update <市场名>` 刷新，本地目录优先检查原始目录。`omp plugin upgrade --dry-run` 查询可升级项。确认新版后执行 `omp plugin upgrade --scope user <插件名>@<市场名>`。例如 `ponytail@ponytail`、`reply@ailurus-skills`、`engineering@ailurus-skills`。不要对未安装项运行 install，也不要对同版本强制重装。
 - **OMP 独立技能**。用 `omp skill list --json` 区分发现来源。仅对用户级 Skillshare 已管理的技能使用 `omp skill update --global <已安装技能名>`。其他来源分别处理。
 - **Codex**。从 `codex plugin list --json` 的 `installed` 数组取目标，排除 `available`。Git 市场用 `codex plugin marketplace upgrade <市场名>` 刷新快照，本地市场直接检查原目录。比较安装记录与来源清单的版本。优先使用当前版本提供的定向更新操作。若只有 `add`（如 0.180.0），在确认同一来源有新版、组件仍已安装且启用后，执行 `codex plugin add <插件名>@<市场名> --json` 原位更新。不要对缺失或已禁用的项调用 `add`。重新查询 `installed` 与 `/hooks`，市场刷新成功不能代替插件版本核验。
 - **其他宿主**。使用原管理器的定向升级操作，例如 Claude Code 的 `claude plugin update <插件名>@<市场名> --scope user`。仅当批量命令覆盖范围与本次请求完全一致时才使用。不要重写未选中工具的全局文件。

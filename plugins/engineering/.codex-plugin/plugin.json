@@ -1,0 +1,11 @@
+{
+  "name": "engineering",
+  "version": "1.0.0",
+  "description": "按会话调整工程检查深度，按需应用项目规则与技术专项。",
+  "skills": "./skills/",
+  "hooks": "./.codex-plugin/hooks.json",
+  "interface": {
+    "displayName": "Engineering",
+    "shortDescription": "按任务风险选择工程原则和编码规范。"
+  }
+}

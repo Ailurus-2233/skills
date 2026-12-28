@@ -1,0 +1,8 @@
+{
+  "name": "engineering",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "按任务风险应用工程原则和编码规范",
+  "omp": { "extensions": ["./omp.js"] }
+}

@@ -6,6 +6,11 @@
       "name": "reply",
       "description": "按会话切换回复详细程度，每轮应用当前偏好。",
       "source": "./plugins/reply"
+    },
+    {
+      "name": "engineering",
+      "description": "按会话切换工程要求，按需调整专项规则。",
+      "source": "./plugins/engineering"
     }
   ]
 }
