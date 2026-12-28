@@ -1,6 +1,6 @@
-# 安装 reply 和 engineering
+# 安装 reply、engineering 和 working
 
-两个独立插件共用 [Ailurus-2233/skills](https://github.com/Ailurus-2233/skills) 市场。每个宿主只添加一次市场。默认分别安装两者，点名时只安装所选插件。单独安装插件内的 Markdown 技能不会启动钩子。
+三个独立插件共用 [Ailurus-2233/skills](https://github.com/Ailurus-2233/skills) 市场。每个宿主只添加一次市场。默认安装 reply 和 engineering，点名时只安装所选插件。单独安装插件内的 Markdown 技能不会启动钩子。
 
 若本技能所在仓库同时具有对应市场清单和所选插件的 `plugins/<插件名>` 目录，本地开发时可将下列命令的 `Ailurus-2233/skills` 替换为该可信仓库的绝对路径。CC Switch 只复制技能目录时用远程市场。已有该来源就跳过添加，已有同名其他来源则说明冲突。不得把临时副本作为永久市场。
 
@@ -10,8 +10,14 @@
 | OMP   | `omp plugin marketplace add Ailurus-2233/skills`   | `omp plugin install --scope user reply@ailurus-skills` | `omp plugin list` 核对来源。新会话的 `/reply status` 应由扩展响应。                             |
 | Codex | 复用同一市场 | `codex plugin add engineering@ailurus-skills` | 检查 Node.js 和 `/hooks` 信任状态，在新线程发送 `$engineering status`。 |
 | OMP | 复用同一市场 | `omp plugin install --scope user engineering@ailurus-skills` | 用 `omp plugin list` 核对来源，在新会话发送 `/engineering status`。 |
+| Codex | 复用同一市场 | `codex plugin add working@ailurus-skills` | 检查 Node.js 和 `/hooks` 信任状态，在新线程发送 `$working:working status`。 |
+| OMP | 复用同一市场 | `omp plugin install --scope user working@ailurus-skills` | 用 `omp plugin list` 核对来源，在新会话发送 `/working status`。 |
 
 其他宿主只在明确支持本插件接口时安装，无法使用钩子时报告不支持，继续独立安装 Ponytail。不要用静态规则替代插件。若市场尚未发布该插件，说明缺少的来源或提供的本地路径，保留已有环境。
+
+## 共享工作档位
+
+working 首次默认 `auto`，允许 `auto`、`lite`、`normal`、`deep`。仅在用户指定新会话默认值时通过 `working default <档位>` 设置。仅安装 working 时跳过其他插件配置及迁移。
 
 ## 工程默认值
 

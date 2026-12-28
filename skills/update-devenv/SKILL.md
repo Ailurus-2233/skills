@@ -15,7 +15,7 @@ description: 用户要求更新 Agent 开发环境、已安装的技能或插件
 
 ## 执行升级
 
-`reply` 和 `engineering` 共用 `ailurus-skills` 市场，按安装快照分别升级。保留各自的默认值、会话选择和 engineering 专项设置，不创建规则文件。
+`reply`、`engineering` 和 `working` 共用 `ailurus-skills` 市场，按安装快照分别升级。保留各自的默认值、会话选择和 engineering 专项设置，不创建规则文件。
 
 按当前版本 `--help` 和宿主实际提供的接口操作。下列名称均替换为快照中核实的值，不将用户提供的任意文本拼接成 shell 命令。
 

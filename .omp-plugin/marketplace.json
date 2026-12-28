@@ -11,6 +11,11 @@
       "name": "engineering",
       "description": "按会话切换工程要求，按需调整专项规则。",
       "source": "./plugins/engineering"
+    },
+    {
+      "name": "working",
+      "description": "按会话切换开发技能共享的工作深度。",
+      "source": "./plugins/working"
     }
   ]
 }

@@ -1,0 +1,8 @@
+{
+  "name": "working",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "按会话切换开发技能共享的工作深度",
+  "omp": { "extensions": ["./omp.js"] }
+}

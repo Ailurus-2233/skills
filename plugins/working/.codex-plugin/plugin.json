@@ -1,0 +1,11 @@
+{
+  "name": "working",
+  "version": "1.0.0",
+  "description": "按会话切换开发技能共享的工作深度。",
+  "skills": "./skills/",
+  "hooks": "./.codex-plugin/hooks.json",
+  "interface": {
+    "displayName": "Working",
+    "shortDescription": "为需求澄清、设计、诊断和验收共享工作档位。"
+  }
+}
