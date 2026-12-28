@@ -43,6 +43,12 @@
 
 例如「用 verify lite 核实重启后配置是否生效」「用 verify deep 验收多设备重连，区分模拟与实机结果」或「给现场人员准备验收清单」。Working 只调整额外场景和证据检查深度，所有指定条件均须覆盖。默认在对话中交付，按要求保存正式报告。
 
+## 工作记录与周报
+
+`install-devenv` 默认安装 [summary](skills/summary/SKILL.md)。可记录单个会话，合并多个会话的共同成果，或根据任务记录和实际提交的代码生成周报。例如「记录本次设备重连任务」或「结合项目提交整理上周周报」。
+
+优先使用本次指定的目录，其次采用适用规则，默认根目录为 `~/.agents/summary`。每月首个周一开始 `week1`，跨月的一周按周一归档。周一至周日对应 `day1` 至 `day7`。例如 2026 年 1 月 5 日的任务记录为 `2026/01/week1/day1-设备断线重连.md`，同目录周报为 `202601-week1.md`。重复生成时保留手写备注。
+
 ## 开发规则
 
 安装完整的 [rules](skills/rules/SKILL.md) 目录即可独立管理规则。查询和检查只读，安装时不创建规则文件。
@@ -69,7 +75,7 @@
 
 | 技能                                             | 示例                   | 行为                                                                                                                                                                   |
 | ------------------------------------------------ | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [install-devenv](skills/install-devenv/SKILL.md) | 安装开发环境 | 默认给 Codex 和 OMP 安装 [Ponytail](skills/install-devenv/references/ponytail.md) 及配套技能、[reply、engineering 和 working](skills/install-devenv/references/reply.md)、[git](skills/git/SKILL.md)、[rules](skills/rules/SKILL.md) 和[五个开发技能](#功能开发与验收)。保留已有设置。 |
+| [install-devenv](skills/install-devenv/SKILL.md) | 安装开发环境 | 默认给 Codex 和 OMP 安装 [Ponytail](skills/install-devenv/references/ponytail.md) 及配套技能、[reply、engineering 和 working](skills/install-devenv/references/reply.md)、[git](skills/git/SKILL.md)、[rules](skills/rules/SKILL.md)、[五个开发技能](#功能开发与验收) 和 [summary](#工作记录与周报)。保留已有设置。 |
 | [update-devenv](skills/update-devenv/SKILL.md)   | 更新已安装的技能和插件 | 默认检查 Codex 和 OMP 的用户级安装，按原来源升级。未安装的组件不会被补装。                                                                                             |
 
 可以限定范围，例如“只给 OMP 安装 reply”“只更新 Codex 的 Ponytail”。插件内的技能随插件升级。其他工具见[各宿主入口](skills/install-devenv/references/agent-targets.md)。
