@@ -14,7 +14,7 @@
 
 | 技能                                             | 示例                   | 行为                                                                                                                                                                   |
 | ------------------------------------------------ | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [install-devenv](skills/install-devenv/SKILL.md) | 安装开发环境           | 默认给 Codex 和 OMP 安装 [Ponytail](skills/install-devenv/references/ponytail.md) 及配套技能和 [reply 插件](skills/install-devenv/references/reply.md)。保留已有设置。 |
+| [install-devenv](skills/install-devenv/SKILL.md) | 安装开发环境           | 默认给 Codex 和 OMP 安装 [Ponytail](skills/install-devenv/references/ponytail.md) 及配套技能、[reply 插件](skills/install-devenv/references/reply.md)和 [Git 操作技能](skills/git/SKILL.md)。保留已有设置。 |
 | [update-devenv](skills/update-devenv/SKILL.md)   | 更新已安装的技能和插件 | 默认检查 Codex 和 OMP 的用户级安装，按原来源升级。未安装的组件不会被补装。                                                                                             |
 
 可以限定范围，例如“只给 OMP 安装 reply”“只更新 Codex 的 Ponytail”。插件内的技能随插件升级。其他工具见[各宿主入口](skills/install-devenv/references/agent-targets.md)。
