@@ -1,5 +1,9 @@
 # Skills
 
+## 按需求分流
+
+`install-devenv` 默认安装 [work](skills/work/SKILL.md)。在 OMP 输入 `/work` 加需求，例如 `/work 定位并修复重连故障，独立验收通过后提交，不推送`。它按任务依次调用可用技能，保留授权范围和停止条件。也可直接说「用 work 处理……」。`/working` 仍用于设置工作档位。
+
 ## 需求澄清
 
 [clarify](skills/clarify/SKILL.md) 先查现有项目，再与需求方分轮讨论影响业务结果的选择。每轮推荐 3 问，最多 5 问。只要求讨论时停在需求结论，未采纳的建议不进入开发范围。
@@ -75,8 +79,8 @@
 
 | 技能                                             | 示例                   | 行为                                                                                                                                                                   |
 | ------------------------------------------------ | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [install-devenv](skills/install-devenv/SKILL.md) | 安装开发环境 | 默认给 Codex 和 OMP 安装 [Ponytail](skills/install-devenv/references/ponytail.md) 及配套技能、[reply、engineering 和 working](skills/install-devenv/references/reply.md)、[git](skills/git/SKILL.md)、[rules](skills/rules/SKILL.md)、[五个开发技能](#功能开发与验收) 和 [summary](#工作记录与周报)。保留已有设置。 |
-| [update-devenv](skills/update-devenv/SKILL.md) | 检查或更新已安装的技能和插件 | 默认检查 Codex 和 OMP 的用户级安装。手动复制的技能按完整目录比对上游版本，列出可更新项和关键变化。保留本地修改，不补装缺失组件。 |
+| [install-devenv](skills/install-devenv/SKILL.md) | 安装开发环境 | 默认给 Codex 和 OMP 安装 [Ponytail](skills/install-devenv/references/ponytail.md) 及配套技能、[reply、engineering 和 working](skills/install-devenv/references/reply.md)、[git](skills/git/SKILL.md)、[rules](skills/rules/SKILL.md)、[五个开发技能](#功能开发与验收)、[summary](#工作记录与周报) 和 [work](#按需求分流)。保留已有设置。 |
+| [update-devenv](skills/update-devenv/SKILL.md) | 检查或更新开发环境 | 按原来源升级，按安装清单补齐缺少的默认独立技能及 OMP 的 `/work` 命令。保留本地修改和禁用项，不补装插件。仅检查时只报告，点名时只处理指定项。 |
 
 可以限定范围，例如“只给 OMP 安装 reply”“只更新 Codex 的 Ponytail”。插件内的技能随插件升级。其他工具见[各宿主入口](skills/install-devenv/references/agent-targets.md)。
 
